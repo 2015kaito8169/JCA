@@ -4,12 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="日本ネコ組合（JCA）の公式ウェブサイト。猫に関する情報の整理・共有と、日本ネコデータベースの構築を目指します。">
-  <meta name="google-site-verification" content="ijnzylmRlxDbRgBTA9UfwDy2QixyRmBb1lObXDidgJ8" />
-  <link href="JCALOGO.png" rel="icon">
+  <link href="JCALOGO(暫定).png" rel="icon">
   <title>日本ネコ組合（JCA）公式サイト</title>
-</head>
-<style>
-   :root {
+  <style>
+    :root {
       --navy: #24364b;
       --blue: #365a78;
       --blue-light: #eaf0f5;
@@ -143,9 +141,15 @@
       .footer-inner { display: block; }
       footer small { display: block; margin-top: 7px; }
     }
-
-</style>
-  <body>
+	#emailsubmitbtn{
+	width:210px;
+	height:30px;
+	background:blue;
+	border-radius:30px;
+	}
+	</style>
+</head>
+<body>
   <div class="topline"></div>
   <header>
     <div class="header-inner">
@@ -160,11 +164,9 @@
       <nav id="site-nav">
         <a href="#about">JCAについて</a>
         <a href="#activities">活動内容</a>
-        <a href="#Registration">組合員登録</a>
         <a href="#database">日本ネコデータベース</a>
         <a href="#policy">運営方針</a>
         <a href="#contact">お問い合わせ</a>
-    
       </nav>
     </div>
   </header>
@@ -238,12 +240,7 @@
         </article>
       </div>
     </section>
-    <section id="Registration">
-    <div class="section-kicker">組合員登録</div>
-      <h2>組合員登録</h2>
-　　<p class="section-intro">日本ネコ組合は言うまでもなく「組合」です。組合員に登録するにはどうすればいいか　答えは、「まだできない」です<a href="#databese">下記</a>にある通りMIRAHEZEを使用して、データベース化します。そのため、「データベースにアカウント作成=組合員登録」となります。</p>   
-    </div>
-    </section>
+
     <section id="database">
       <div class="section-head">
         <div class="section-kicker">JAPAN CAT DATABASE</div>
@@ -253,7 +250,7 @@
       <div class="database">
         <div>
           <h3>猫について調べ、知識を深められる場所へ。</h3>
-          <p>品種・特徴・歴史・用語などの情報を体系的にまとめ、利用者が必要な情報へたどり着きやすいデータベースを目指します。現在はMEDIAWIKIのホスティングサービス「MIRAHEZE」を使用し、データベース化を予定しています</p>
+          <p>品種・特徴・歴史・用語などの情報を体系的にまとめ、利用者が必要な情報へたどり着きやすいデータベースを目指します。現在は構想・準備段階であり、公開時期や収録内容は決まり次第お知らせします。</p>
         </div>
         <div class="db-mark" aria-hidden="true">書</div>
       </div>
@@ -280,8 +277,9 @@
       </div>
       <div class="contact-box">
         <h3>日本ネコ組合へのご連絡</h3>
-        <p>Email:jcaquiry@hotmail.com</p>
-        <p class="placeholder">※ 問い合わせメールへの返信には時間がかかる場合がございます。　メールフィルターを設定されている場合は、jcaquiry@hotmail.comからのメールを許可して下さい</p>
+        <p>jcaquiry@hotmail.com</p>　
+		<a class="btn btn-primary" href="email:jcaquiry@hotmail.com">お問い合わせメールを送信</a>
+        <p class="placeholder">※ 問い合わせメールへの返信には時間がかかる場合がございます。</p>
       </div>
     </section>
   </main>
@@ -295,7 +293,20 @@
       <small>© <span id="year"></span> Japan Cat Association. All rights reserved.</small>
     </div>
   </footer>
-  <script src="mainjs.js">
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('site-nav');
+      const button = document.querySelector('.menu-toggle');
+      const opened = nav.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(opened));
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('#site-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('site-nav').classList.remove('open');
+        document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
+      });
+    });
   </script>
 </body>
 </html>
